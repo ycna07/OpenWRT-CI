@@ -1,14 +1,13 @@
-#CMIOT GLINET LINKSYS QIHOO REDMI XIAOMI ZN JDCLOUD
+#JDCloud-RE-CS-02-Athena-owrt-mihomo-nikki-smartdns
+#目标平台
 CONFIG_TARGET_qualcommax=y
 CONFIG_TARGET_qualcommax_ipq60xx=y
 CONFIG_TARGET_MULTI_PROFILE=y
 CONFIG_TARGET_PER_DEVICE_ROOTFS=y
-#设备列表
-CONFIG_TARGET_DEVICE_qualcommax_ipq60xx_DEVICE_cmiot_ax18=n
-#CONFIG_TARGET_DEVICE_qualcommax_ipq60xx_DEVICE_glinet_gl-ax1800=n
-#CONFIG_TARGET_DEVICE_qualcommax_ipq60xx_DEVICE_glinet_gl-axt1800=n
-CONFIG_TARGET_DEVICE_qualcommax_ipq60xx_DEVICE_jdcloud_re-ss-01=n
+#设备列表（只编雅典娜，第一行决定 WRT_ARCH，勿调换顺序）
 CONFIG_TARGET_DEVICE_qualcommax_ipq60xx_DEVICE_jdcloud_re-cs-02=y
+CONFIG_TARGET_DEVICE_qualcommax_ipq60xx_DEVICE_cmiot_ax18=n
+CONFIG_TARGET_DEVICE_qualcommax_ipq60xx_DEVICE_jdcloud_re-ss-01=n
 CONFIG_TARGET_DEVICE_qualcommax_ipq60xx_DEVICE_linksys_mr7350=n
 CONFIG_TARGET_DEVICE_qualcommax_ipq60xx_DEVICE_qihoo_360v6=n
 CONFIG_TARGET_DEVICE_qualcommax_ipq60xx_DEVICE_redmi_ax5-jdcloud=n
@@ -31,24 +30,13 @@ CONFIG_KERNEL_NET_CLS_CGROUP=y
 CONFIG_KERNEL_PERF_EVENTS=y
 # CONFIG_KERNEL_PREEMPT_RCU is not set
 
-#NSS配置
-CONFIG_FEED_nss_packages=n
-CONFIG_FEED_sqm_scripts_nss=n
-CONFIG_IPQ_MEM_PROFILE_1024=n
-CONFIG_IPQ_MEM_PROFILE_512=y
-CONFIG_ATH11K_MEM_PROFILE_1G=n
-CONFIG_ATH11K_MEM_PROFILE_512M=y
+#代理：mihomo + nikki
+CONFIG_PACKAGE_mihomo-meta=y
+CONFIG_PACKAGE_nikki=y
+CONFIG_PACKAGE_luci-app-nikki=y
+CONFIG_PACKAGE_luci-i18n-nikki-zh-cn=y
 
-CONFIG_PACKAGE_sqm-scripts-nss=y
-CONFIG_PACKAGE_kmod-qca-nss-crypto=y
-
-CONFIG_PACKAGE_kmod-oaf=y
-CONFIG_PACKAGE_appfilter=y
-
-
+#DNS：smartdns
 CONFIG_PACKAGE_smartdns=y
 CONFIG_PACKAGE_luci-app-smartdns=y
-CONFIG_PACKAGE_luci-app-smartdns-zh_cn=y
-
-CONFIG_PACKAGE_ttyd=y
-CONFIG_PACKAGE_luci-app-ttyd=y
+CONFIG_PACKAGE_luci-i18n-smartdns-zh-cn=y
