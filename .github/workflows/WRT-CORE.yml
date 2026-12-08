@@ -144,6 +144,12 @@ jobs:
       - name: Check Scripts
         run: |
           find ./ -maxdepth 3 -type f -iregex ".*\(txt\|sh\)$" -exec dos2unix {} \; -exec chmod +x {} \;
+          for test_script in ./tests/*.sh; do
+            [ -f "$test_script" ] || continue
+            echo "::group::Run $test_script"
+            sh "$test_script"
+            echo "::endgroup::"
+          done
 
       - name: Cache Dependencies
         uses: actions/cache@v4
