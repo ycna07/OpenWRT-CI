@@ -1,0 +1,46 @@
+#!/bin/sh
+#
+# 雅典娜（JDCloud RE-CS-02 / Athena）LED 控制器配置迁移
+#
+# luci-app-athena-led 旧版用全局开关 athena_led.config.enable，新版改为按灯分节
+# （athena_led.<led>.enabled）。sysupgrade 会保留 /etc/config/athena_led，
+# 旧结构在新版里读不到任何灯，这里做一次性迁移。
+#
+# 仓库内路径：files/etc/uci-defaults/99-athena-led-config-migration
+# 构建时由 Scripts/Settings.sh 复制进 package/base-files/files/etc/uci-defaults/
+
+CONFIG=/etc/config/athena_led
+BACKUP=/etc/config/athena_led.config-migrated
+DEFAULT=/rom/etc/config/athena_led
+
+[ -f "$CONFIG" ] || exit 0
+
+# 旧 schema 判定：存在全局 athena_led.config.enable
+if ! uci -q get athena_led.config.enable >/dev/null 2>&1; then
+	exit 0
+fi
+
+# 保留旧配置一份，便于回退
+[ -f "$BACKUP" ] || cp -f "$CONFIG" "$BACKUP"
+
+if [ -f "$DEFAULT" ]; then
+	# 优先恢复 ROM 里随包安装的默认配置
+	cp -f "$DEFAULT" "$CONFIG"
+else
+	# 兜底：写一份 v2.x 兼容的默认配置
+	cat > "$CONFIG" <<'CONF'
+config athena_led 'config'
+	option enabled '1'
+	option brightness '128'
+
+config athena_led 'wan'
+	option enabled '1'
+
+config athena_led 'lan'
+	option enabled '1'
+CONF
+fi
+
+uci -q commit athena_led
+logger -t athena-led '旧版 LED 配置已迁移，原文件备份为 /etc/config/athena_led.config-migrated' 2>/dev/null || true
+exit 0

@@ -38,6 +38,13 @@ sed -i "s/hostname='.*'/hostname='$WRT_NAME'/g" $CFG_FILE
 sed -i 's/mirrors.vsean.net\/openwrt/mirror.nju.edu.cn\/immortalwrt/g' ./package/emortal/default-settings/files/99-default-settings-chinese
 sed -i "s/DirectInterface/Interface/g" ./package/network/services/dropbear/files/dropbear.config
 
+#注入自定义文件（uci-defaults、默认配置文件等）
+if [ -d "$GITHUB_WORKSPACE/files" ]; then
+	mkdir -p ./package/base-files/files
+	cp -rf "$GITHUB_WORKSPACE/files/." ./package/base-files/files/
+	echo "custom files injected: $(find "$GITHUB_WORKSPACE/files" -type f | wc -l) file(s)"
+fi
+
 #配置文件修改
 echo "CONFIG_PACKAGE_luci=y" >> ./.config
 echo "CONFIG_LUCI_LANG_zh_Hans=y" >> ./.config
